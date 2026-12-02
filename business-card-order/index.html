@@ -90,9 +90,9 @@ header{height:66px;background:var(--dark);color:#fff;display:flex;align-items:ce
 <div class="sum-body">
 <img class="product-photo" id="productPhoto" src="https://i.postimg.cc/G21y9HLP/2792744e-4ad2-4476-9475-7966dc3f78f6.webp" alt="GreyStudio business card printing sample">
 <div class="sum-row"><span>Quantity</span><b id="sumQty">500 cards</b></div><div class="sum-row"><span>Card type</span><b id="sumStyle">Regular · 300 GSM</b></div><div class="sum-row"><span>Printing</span><b id="sumSides">Single side</b></div><div class="sum-row"><span>Finishing</span><b id="sumExtras">None</b></div>
-<div class="rule"></div><div class="sum-row"><span>Listed card price</span><b id="sumBase">₹750</b></div><div class="sum-row"><span>Optional finishing</span><b id="sumFinish">₹0</b></div>
-<div class="sum-total"><span>Product subtotal</span><strong id="sumTotal">₹750</strong></div><div class="sum-note">Delivery is shown separately and confirmed for your PIN code before payment. Your final payable amount will include the confirmed delivery charge.</div>
-<div class="sum-note">Design charges, GST and delivery are separate where applicable.</div>
+<div class="rule"></div><div class="sum-row"><span>Listed card price</span><b id="sumBase">₹750</b></div><div class="sum-row"><span>Optional finishing</span><b id="sumFinish">₹0</b></div><div class="sum-row"><span>Delivery · All India</span><b id="sumDelivery">₹75</b></div>
+<div class="sum-total"><span>Total before GST/design</span><strong id="sumTotal">₹825</strong></div><div class="sum-note">Delivery: ₹75 for orders up to 500 cards. FREE delivery for 1,000 cards and above, anywhere in India. No PIN-code calculation needed.</div>
+<div class="sum-note">GST and design charges, if applicable, are confirmed separately.</div>
 <a class="summary-link" href="/">View complete print catalogue →</a>
 </div>
 </aside>
@@ -114,6 +114,7 @@ const $=id=>document.getElementById(id),money=n=>"₹"+Number(n).toLocaleString(
 const base=()=>prices[style]?.[sides]?.[qty]??null;
 const perHundred=()=>Math.ceil(qty/100)*100;
 const extras=()=>perHundred()*((lamination?1:0)+(rounded?1:0));
+const delivery=()=>qty>=1000?0:75;
 function update(){
 document.querySelectorAll("[data-qty]").forEach(b=>b.classList.toggle("selected",Number(b.dataset.qty)===qty));
 document.querySelectorAll("#styleGrid .style").forEach(x=>x.classList.toggle("selected",x.querySelector("input").value===style));
@@ -125,12 +126,12 @@ $("backUpload").hidden=sides!=="double";
 if(sides!=="double"){$("backFile").value="";$("backName").textContent="";}
 $("sumQty").textContent=qty.toLocaleString("en-IN")+" cards";$("sumStyle").textContent=names[style];$("sumSides").textContent=sides==="single"?"Single side":"Double side";
 $("sumExtras").textContent=[lamination?"Lamination":"",rounded?"Rounded corners":""].filter(Boolean).join(" + ")||"None";
-$("sumBase").textContent=money(base());$("sumFinish").textContent=money(extras());$("sumTotal").textContent=money(base()+extras());$("productPhoto").src=images[style];
-$("rateNote").innerHTML="Standard size: <strong>3.5 × 2 inches</strong>. The prices shown are exact listed package totals. Design charges, GST and delivery are separate where applicable.";
+$("sumBase").textContent=money(base());$("sumFinish").textContent=money(extras());$("sumDelivery").textContent=delivery()===0?"FREE":money(delivery());$("sumTotal").textContent=money(base()+extras()+delivery());$("productPhoto").src=images[style];
+$("rateNote").innerHTML="Standard size: <strong>3.5 × 2 inches</strong>. Delivery is ₹75 for quantities up to 500 cards and FREE for 1,000 cards and above, all over India.";
 }
 function setStep(n){step=n;document.querySelectorAll(".step").forEach(x=>x.classList.toggle("active",Number(x.dataset.step)===n));document.querySelectorAll(".progress-item").forEach(x=>{const v=Number(x.dataset.progress);x.classList.toggle("active",v===n);x.classList.toggle("done",v<n);x.querySelector(".num").textContent=v<n?"✓":v;});$("backBtn").hidden=n===1;$("nextBtn").textContent=n===1?"Continue →":n===2?"Add delivery details →":"Send order on WhatsApp ↗";window.scrollTo({top:0,behavior:"smooth"});if(n===3)renderReview();}
 function fileText(id){return $(id).files?.[0]?.name||"Not attached";}
-function renderReview(){const p=base(),f=extras();const rows=[["Quantity",qty.toLocaleString("en-IN")+" cards"],["Card type",names[style]],["Printing",sides==="single"?"Single side":"Double side"],["Lamination",lamination?"Yes · "+money(perHundred()):"No"],["Rounded corners",rounded?"Yes · "+money(perHundred()):"No"],["Artwork",artwork==="help"?"Design help requested":fileText("frontFile")],...(sides==="double"&&artwork==="ready"?[["Back artwork",fileText("backFile")]]:[]),["Listed card price",money(p)],["Finishing subtotal",money(f)],["Listed subtotal",money(p+f)],["GST, design & delivery","Confirmed separately"]];$("review").innerHTML=rows.map((r,i)=>'<div class="review-row '+(i===rows.length-3?'review-total':'')+'"><span>'+r[0]+'</span><b>'+String(r[1]).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</b></div>').join("");}
+function renderReview(){const p=base(),f=extras();const rows=[["Quantity",qty.toLocaleString("en-IN")+" cards"],["Card type",names[style]],["Printing",sides==="single"?"Single side":"Double side"],["Lamination",lamination?"Yes · "+money(perHundred()):"No"],["Rounded corners",rounded?"Yes · "+money(perHundred()):"No"],["Artwork",artwork==="help"?"Design help requested":fileText("frontFile")],...(sides==="double"&&artwork==="ready"?[["Back artwork",fileText("backFile")]]:[]),["Listed card price",money(p)],["Finishing subtotal",money(f)],["Delivery · All India",delivery()===0?"FREE":money(delivery())],["Total before GST/design",money(p+f+delivery())],["GST & design charges","Confirmed separately"]];$("review").innerHTML=rows.map((r,i)=>'<div class="review-row '+(i===rows.length-3?'review-total':'')+'"><span>'+r[0]+'</span><b>'+String(r[1]).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</b></div>').join("");}
 function valid(){
 if(step===1)return true;
 if(step===2){if(artwork==="ready"&&!$("frontFile").files.length){alert("Please select your front artwork, or choose “I need design help”.");return false;}if(artwork==="ready"&&sides==="double"&&!$("backFile").files.length){alert("Please select the back artwork for double-sided cards.");return false;}return true;}
