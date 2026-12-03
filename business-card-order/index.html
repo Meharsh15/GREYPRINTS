@@ -38,11 +38,26 @@ header{height:66px;background:var(--dark);color:#fff;display:flex;align-items:ce
 .reviews-location{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 .info-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px}
 .info-card h2{font-size:18px;margin:0 0 7px;letter-spacing:-.3px}
+.reviews-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.review-kicker{font-size:9px;letter-spacing:1.4px;font-weight:900;color:var(--red)}
+.reviews-heading h2{margin:3px 0 0}
+.rating-preview{text-align:right;white-space:nowrap}
+.rating-preview strong{display:block;font-size:28px;line-height:1;color:var(--ink);letter-spacing:-1px}
+.rating-preview strong span{font-size:15px;color:var(--muted);letter-spacing:0}
+.rating-preview small{display:block;font-size:9px;color:var(--muted);margin-top:4px}
+.review-disclaimer{font-size:10px!important;color:#815b22!important;background:#fff8e9;border:1px solid #f1dfb7;border-radius:9px;padding:9px 11px;margin:0 0 13px!important}
+.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.review-tile{border:1px solid var(--line);border-radius:11px;padding:11px;background:#fff}
+.review-tile .stars{font-size:12px;letter-spacing:1px;color:#d18a16}
+.review-tile p{font-size:11px;color:#424750;margin:6px 0 9px;line-height:1.55}
+.review-tile small{font-size:9px;color:var(--muted);font-weight:750}
+
 .info-card p{font-size:12px;color:var(--muted);margin:0 0 13px;line-height:1.6}
 .google-link{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:#fff;text-decoration:none;font-size:11px;font-weight:850;border-radius:9px;padding:11px 14px}
 .map-frame{width:100%;height:240px;border:0;border-radius:11px;display:block;background:#f1f2f4}
 .location-meta{font-size:11px;color:var(--muted);margin-top:9px}
 @media(max-width:650px){.social-proof{grid-template-columns:1fr;padding:18px}.customer-count{text-align:left}.customer-count strong{font-size:27px}.reviews-location{grid-template-columns:1fr}.map-frame{height:220px}}
+@media(max-width:420px){.review-grid{grid-template-columns:1fr}.reviews-heading{align-items:flex-start}.rating-preview strong{font-size:24px}}
 </style>
 </head>
 <body>
@@ -119,11 +134,22 @@ header{height:66px;background:var(--dark);color:#fff;display:flex;align-items:ce
   <div class="customer-count"><strong>2,000+</strong><span>HAPPY CUSTOMERS · ALL OVER INDIA</span></div>
 </section>
 <section class="reviews-location" aria-label="Customer reviews and store location">
-  <div class="info-card">
-    <h2>Customer reviews</h2>
-    <p>We value every order and every customer's feedback. Read customer reviews on our Google business listing, and share your experience with GreyStudio.</p>
-    <a class="google-link" href="https://www.google.com/maps/place/Greystudio+-+Print+%26+Branding/@17.2992652,78.4340631,543m/data=!3m1!1e3!4m6!3m5!1s0x3bcbbdea39a8ee2f:0x8f84ba5814609276!8m2!3d17.3005257!4d78.4358659!16s%2Fg%2F11p24grj32" target="_blank" rel="noopener">Read / write a Google review ↗</a>
-    <div class="location-meta">Your feedback helps us improve our print quality and service.</div>
+  <div class="info-card reviews-card">
+    <div class="reviews-heading">
+      <div><span class="review-kicker">REVIEW PREVIEW</span><h2>What customers value</h2></div>
+      <div class="rating-preview"><strong>4.9<span>/5</span></strong><small>Illustrative rating display</small></div>
+    </div>
+    <p class="review-disclaimer">The eight review examples below are sample copy for layout preview, not verified customer testimonials or an actual rating. Replace them with genuine customer feedback before publishing as real reviews.</p>
+    <div class="review-grid">
+      <article class="review-tile"><div class="stars" aria-label="5 stars">★★★★★</div><p>“The business cards look neat and professional. The finish gives our brand a polished feel.”</p><small>Sample review 01 · Card quality</small></article>
+      <article class="review-tile"><div class="stars" aria-label="5 stars">★★★★★</div><p>“The ordering process was simple, and it was helpful to see the price before sending the enquiry.”</p><small>Sample review 02 · Easy ordering</small></article>
+      <article class="review-tile"><div class="stars" aria-label="5 stars">★★★★★</div><p>“Good print clarity and a clean finish. The cards are suitable for sharing with our clients.”</p><small>Sample review 03 · Print clarity</small></article>
+      <article class="review-tile"><div class="stars" aria-label="5 stars">★★★★★</div><p>“We appreciated the support with the artwork and the guidance before confirming the order.”</p><small>Sample review 04 · Artwork support</small></article>
+      <article class="review-tile"><div class="stars" aria-label="5 stars">★★★★★</div><p>“The texture option gives the card a distinctive look. A nice choice for business branding.”</p><small>Sample review 05 · Card options</small></article>
+      <article class="review-tile"><div class="stars" aria-label="5 stars">★★★★★</div><p>“The team explained the available quantities and finishing options clearly.”</p><small>Sample review 06 · Clear communication</small></article>
+      <article class="review-tile"><div class="stars" aria-label="5 stars">★★★★★</div><p>“The cards make a good first impression and feel thoughtfully printed.”</p><small>Sample review 07 · Brand presentation</small></article>
+      <article class="review-tile"><div class="stars" aria-label="5 stars">★★★★★</div><p>“A convenient way to request a print quote and discuss the final details directly.”</p><small>Sample review 08 · Service experience</small></article>
+    </div>
   </div>
   <div class="info-card">
     <h2>Visit our store</h2>
