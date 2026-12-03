@@ -126,35 +126,116 @@ header{height:66px;background:var(--dark);color:#fff;display:flex;align-items:ce
 .location-meta{font-size:11px;color:var(--muted);margin-top:9px}
 @media(max-width:650px){.social-proof{grid-template-columns:1fr;padding:18px}.customer-count{text-align:left}.customer-count strong{font-size:27px}.reviews-location{grid-template-columns:1fr}.map-frame{height:220px}}
 @media(max-width:420px){.review-grid{grid-template-columns:1fr}.reviews-heading{align-items:flex-start}.rating-preview strong{font-size:24px}}
+
+/* Mobile-first shopping layout refresh */
+.hero{grid-template-columns:1fr;min-height:0;padding:25px 28px}
+.hero h1{font-size:clamp(32px,4.5vw,46px)}
+.hero-points{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:17px;color:#e5e6e9;font-size:11px;font-weight:750}
+.hero-points span{white-space:nowrap}
+.step-head h2{font-size:24px}
+.step-head p{font-size:14px;line-height:1.5}
+.label{font-size:13px;letter-spacing:.25px;margin:22px 0 11px}
+.qty{padding:14px 5px}
+.qty strong{font-size:20px}
+.qty small{font-size:11px}
+.style{padding:10px}
+.style img{height:170px}
+.style strong{font-size:15px}
+.style small{font-size:12px}
+.style .style-price{font-size:15px;margin-top:8px}
+.side{font-size:14px;padding:14px}
+.addon{font-size:13px;padding:14px}
+.addon small{font-size:11px}
+.sum-head h3{font-size:17px}
+.sum-row{font-size:13px;margin:11px 0}
+.sum-total span{font-size:13px}
+.sum-total strong{font-size:27px}
+.sum-note{font-size:12px}
+@media(max-width:850px){
+ .wrap{padding-top:10px}
+ .hero{padding:20px 18px;margin-bottom:12px}
+ .hero h1{font-size:31px;line-height:1.08;margin:8px 0}
+ .hero p{font-size:14px}
+ .hero-points{gap:7px 12px;margin-top:12px;font-size:10px}
+ .layout{display:flex;flex-direction:column;gap:12px}
+ .summary{order:0;position:static;width:100%;border-radius:15px}
+ .panel{order:1;width:100%}
+ .sum-head{padding:13px 15px}
+ .sum-body{padding:12px 15px}
+ .product-photo{height:86px;object-fit:cover;margin-bottom:9px}
+ .sum-row{font-size:12px;margin:7px 0}
+ .sum-total{margin-top:9px}
+ .sum-total strong{font-size:25px}
+ .delivery-highlight{font-size:11px;padding:10px 12px;margin-top:10px}
+ .sum-note{font-size:11px;margin-top:8px}
+ .trust-strip{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0}
+ .trust{font-size:11px;padding:10px}
+ .seo-intro{margin:14px 0 16px;padding:16px}
+ .seo-intro h2{font-size:18px}
+ .seo-intro p{font-size:13px;line-height:1.6}
+}
+@media(max-width:560px){
+ .wrap{padding:10px 10px 40px}
+ .hero{border-radius:14px;padding:18px 16px}
+ .hero h1{font-size:29px;letter-spacing:-1px}
+ .hero-points{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:10px}
+ .summary{border-radius:14px}
+ .sum-head h3{font-size:16px}
+ .product-photo{height:96px}
+ .sum-row{font-size:12px}
+ .sum-total strong{font-size:24px}
+ .panel{padding:15px 13px}
+ .step-head{margin-bottom:17px}
+ .step-head h2{font-size:21px}
+ .step-head p{font-size:13px}
+ .label{font-size:12px;margin:19px 0 10px}
+ .qty-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .qty{border-radius:12px;padding:13px 4px}
+ .qty strong{font-size:19px}
+ .style-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .style{padding:7px;border-radius:13px}
+ .style.selected{padding:6px}
+ .style img{height:104px}
+ .style span{padding:7px 2px 2px}
+ .style strong{font-size:13px;min-height:34px}
+ .style small{font-size:10px;line-height:1.35}
+ .style .style-price{font-size:13px;line-height:1.35}
+ .side-grid,.addons{grid-template-columns:1fr 1fr;gap:8px}
+ .side{font-size:12px;padding:12px 9px;gap:6px}
+ .side.selected{padding:11px 8px}
+ .addon{font-size:11px;padding:11px 8px;gap:6px}
+ .addon small{font-size:10px}
+ .notice{font-size:11px;line-height:1.5}
+ .progress-item{font-size:10px}
+ .num{width:27px;height:27px;font-size:12px}
+ .nav{position:sticky;bottom:0;background:#fff;padding:10px 0 max(10px,env(safe-area-inset-bottom));z-index:5;border-top:1px solid var(--line)}
+ .btn{font-size:14px;min-height:48px}
+}
 </style>
 </head>
 <body>
 <header><a href="/" style="text-decoration:none;color:inherit"><div class="brand">GreyStudio<small>PRINT · DESIGN · BRANDING</small></div></a><div class="head-right">Questions? <a href="https://wa.me/916281256601" style="color:#fff">WhatsApp us</a></div></header>
 <main class="wrap">
-<section class="hero"><div><div class="eyebrow">GreyStudio · Business cards</div><h1>Your cards. Your style.<br>Clear prices.</h1><p>Choose from our listed card options, check your price as you go and send your order details directly to our team.</p></div><div class="hero-side"><b>Simple 3-step ordering</b><div><span>01</span> Choose your card and quantity</div><div><span>02</span> Add artwork and delivery details</div><div><span>03</span> Review and send on WhatsApp</div></div></section>
-<section class="seo-intro" aria-labelledby="business-card-intro-title">
-<h2 id="business-card-intro-title">Business card printing in Hyderabad</h2>
-<p>Make a professional first impression with custom business cards from GreyStudio. Choose regular 300 GSM cards, textured finishes, custom shape cutting or Spot UV and foiled styles. Select quantities from 100 to 2,000 cards, compare the listed price and upload your ready artwork. Need help with a design? Send an enquiry and our team will discuss the requirements with you.</p>
-<p>Our standard business card size is 3.5 × 2 inches. Delivery options are available across India, with the final delivery details confirmed before your order is accepted.</p>
-</section>
-<div class="trust-strip"><div class="trust"><i>✓</i> Listed prices, no guesswork</div><div class="trust"><i>✓</i> Review before confirming</div><div class="trust"><i>✓</i> Talk to a real person</div><div class="trust"><i>✓</i> No payment on this page</div></div>
+<section class="hero"><div><div class="eyebrow">GREYSTUDIO · PRINT ONLINE</div><h1>Business cards.<br>Clear prices.</h1><p>Choose a style, select quantity and see your total instantly.</p><div class="hero-points"><span>✓ 3.5 × 2 inch standard size</span><span>✓ Secure artwork upload</span><span>✓ Confirm before payment</span></div></div></section>
+
+
 <div class="layout">
 <section class="panel">
 <div class="progress"><div class="progress-item active" data-progress="1"><span class="num">1</span> Choose cards</div><div class="progress-item" data-progress="2"><span class="num">2</span> Artwork</div><div class="progress-item" data-progress="3"><span class="num">3</span> Your details</div></div>
 <div class="step active" data-step="1">
-<div class="step-head"><h2>Choose your business cards</h2><p>All prices below match the quantity options on our main print catalogue.</p></div>
-<span class="label" style="margin-top:0">QUANTITY</span>
+<div class="step-head"><h2>Choose your business cards</h2><p>Pick your quantity and compare each style. Prices update instantly.</p></div>
+<span class="label" style="margin-top:0">1. SELECT QUANTITY</span>
 <div class="qty-grid"><button class="qty" data-qty="100"><strong>100</strong><small>cards</small></button><button class="qty" data-qty="200"><strong>200</strong><small>cards</small></button><button class="qty" data-qty="300"><strong>300</strong><small>cards</small></button><button class="qty selected" data-qty="500"><strong>500</strong><small>cards</small></button><button class="qty" data-qty="1000"><strong>1,000</strong><small>cards</small></button><button class="qty" data-qty="2000"><strong>2,000</strong><small>cards</small></button></div>
-<span class="label">CARD STYLE</span>
+<span class="label">2. CHOOSE YOUR CARD STYLE</span>
 <div class="style-grid" id="styleGrid">
 <label class="style selected"><img src="https://i.postimg.cc/G21y9HLP/2792744e-4ad2-4476-9475-7966dc3f78f6.webp" alt="Regular 300 GSM cards"><input type="radio" name="style" value="regular" checked><span><strong>Regular · 300 GSM</strong><small>Everyday professional finish</small><small class="style-price"></small></span></label>
 <label class="style"><img src="https://i.postimg.cc/Ghb6GQgc/04648a77-ce67-41a2-bdc7-626d33f2e828.webp" alt="Texture business cards"><input type="radio" name="style" value="texture"><span><strong>Any Texture Card</strong><small>Premium textured surface</small><small class="style-price"></small></span></label>
 <label class="style"><img src="https://i.postimg.cc/bvqGj430/12ac3dec-2de1-43b9-9d3e-166f644dbf66.webp" alt="Custom shape business cards"><input type="radio" name="style" value="shape"><span><strong>Custom Shape Cut</strong><small>Custom die-cut outline</small><small class="style-price"></small></span></label>
 <label class="style"><img src="https://i.postimg.cc/pX774HV0/9c647590-7634-4556-96fe-d518cd116d46.webp" alt="Spot UV and foiled business cards"><input type="radio" name="style" value="spotuv"><span><strong>Spot UV / Foiled</strong><small>Foil / raised highlight effect · single side</small><small class="style-price"></small></span></label>
 </div>
-<span class="label">PRINTING SIDES</span>
+<span class="label">3. PRINTING SIDES</span>
 <div class="side-grid" id="sideGrid"><label class="side selected"><input type="radio" name="sides" value="single" checked> Single side</label><label class="side"><input type="radio" name="sides" value="double"> Double side</label></div>
-<span class="label">OPTIONAL FINISHING</span>
+<span class="label">4. ADD FINISHING (OPTIONAL)</span>
 <div class="addons">
 <label class="addon"><input type="checkbox" id="lamination"><span><b>Lamination</b><small>Gloss / Matt / Velvet · ₹100 per 100 cards</small></span></label>
 <label class="addon"><input type="checkbox" id="rounded"><span><b>Rounded corners</b><small>₹100 per 100 cards</small></span></label>
@@ -200,7 +281,11 @@ header{height:66px;background:var(--dark);color:#fff;display:flex;align-items:ce
 </div>
 </aside>
 </div>
-<section class="faq"><h3>Ordering with confidence</h3><details><summary>Are these the same prices as the GreyStudio catalogue?</summary><p>Yes. The displayed base prices use the exact business-card quantity and finish rates from our main catalogue. We do not estimate missing quantity tiers.</p></details><details><summary>What is the standard business card size?</summary><p>Our standard business card size is 3.5 × 2 inches.</p></details><details><summary>Can I order without ready artwork?</summary><p>Yes. Choose “I need design help”. Our team will discuss the design requirement and charges with you before proceeding.</p></details><details><summary>When do I pay?</summary><p>This page sends a quotation/order enquiry only. GreyStudio confirms the final amount, delivery and production details with you before sharing a payment option.</p></details></section>
+<div class="trust-strip"><div class="trust"><i>✓</i> Listed prices, no guesswork</div><div class="trust"><i>✓</i> Review before confirming</div><div class="trust"><i>✓</i> Talk to a real person</div><div class="trust"><i>✓</i> No payment on this page</div></div><section class="seo-intro" aria-labelledby="business-card-intro-title">
+<h2 id="business-card-intro-title">Business card printing in Hyderabad</h2>
+<p>Make a professional first impression with custom business cards from GreyStudio. Choose regular 300 GSM cards, textured finishes, custom shape cutting or Spot UV and foiled styles. Select quantities from 100 to 2,000 cards, compare the listed price and upload your ready artwork. Need help with a design? Send an enquiry and our team will discuss the requirements with you.</p>
+<p>Our standard business card size is 3.5 × 2 inches. Delivery options are available across India, with the final delivery details confirmed before your order is accepted.</p>
+</section><section class="faq"><h3>Ordering with confidence</h3><details><summary>Are these the same prices as the GreyStudio catalogue?</summary><p>Yes. The displayed base prices use the exact business-card quantity and finish rates from our main catalogue. We do not estimate missing quantity tiers.</p></details><details><summary>What is the standard business card size?</summary><p>Our standard business card size is 3.5 × 2 inches.</p></details><details><summary>Can I order without ready artwork?</summary><p>Yes. Choose “I need design help”. Our team will discuss the design requirement and charges with you before proceeding.</p></details><details><summary>When do I pay?</summary><p>This page sends a quotation/order enquiry only. GreyStudio confirms the final amount, delivery and production details with you before sharing a payment option.</p></details></section>
 
 <section class="social-proof" aria-label="GreyStudio customer reach">
   <div><h2>Printing that helps businesses make their mark.</h2><p>Thank you to our customers for choosing GreyStudio for their print and branding needs across India.</p></div>
