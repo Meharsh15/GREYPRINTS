@@ -1,5 +1,7 @@
 const { randomUUID } = require("crypto");
 const { ensureSchema } = require("./_db");
+const { HeadObjectCommand } = require("@aws-sdk/client-s3");
+const { getR2 } = require("./_r2");
 
 const prices = {
   regular: { single: {100:300,200:450,300:600,500:750,1000:1000,2000:1800}, double: {100:400,200:600,300:800,500:1000,1000:1400,2000:2400} },
@@ -24,18 +26,26 @@ module.exports = async (req, res) => {
     const cardPrice=prices[style][sides][qty], finishPrice=Math.ceil(qty/100)*100*((lamination?1:0)+(rounded?1:0));
     const deliveryPrice=qty>=1000?0:75, total=cardPrice+finishPrice+deliveryPrice;
     const artwork=body.artwork==="help"?"help":"ready";
+    const frontKey=clean(body.frontArtworkKey,500),backKey=clean(body.backArtworkKey,500);
+    if (artwork==="ready" && (!frontKey.startsWith("artwork/") || (sides==="double" && !backKey.startsWith("artwork/")))) return reply(res,400,{error:"Please upload your artwork files before submitting the order."});
+    if (artwork==="help" && (frontKey || backKey)) return reply(res,400,{error:"Unexpected artwork upload."});
     if (artwork==="ready" && !clean(body.frontArtworkName,180)) return reply(res,400,{error:"Front artwork filename is required."});
     if (artwork==="ready" && sides==="double" && !clean(body.backArtworkName,180)) return reply(res,400,{error:"Back artwork filename is required for double-sided cards."});
     const now=new Date().toISOString(), id=randomUUID();
     const orderRef="GS"+now.slice(2,10).replace(/-/g,"")+randomUUID().slice(0,4).toUpperCase();
     const db=await ensureSchema();
+    if (artwork==="ready") {
+      const {client,bucket}=getR2();
+      await client.send(new HeadObjectCommand({Bucket:bucket,Key:frontKey}));
+      if (sides==="double") await client.send(new HeadObjectCommand({Bucket:bucket,Key:backKey}));
+    }
     await db.execute({
       sql:`INSERT INTO orders (
         id,order_ref,created_at,updated_at,customer_name,mobile,address,pincode,city,state,
         quantity,card_style,printing_sides,lamination,rounded_corners,artwork_type,
-        front_artwork_name,back_artwork_name,notes,card_price,finishing_price,delivery_price,total_before_gst,status
-      ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'new')`,
-      args:[id,orderRef,now,now,name,mobile,address,pincode,city,state,qty,style,sides,lamination?1:0,rounded?1:0,artwork,clean(body.frontArtworkName,180)||null,clean(body.backArtworkName,180)||null,clean(body.notes,1500)||null,cardPrice,finishPrice,deliveryPrice,total]
+        front_artwork_name,back_artwork_name,front_artwork_key,back_artwork_key,notes,card_price,finishing_price,delivery_price,total_before_gst,status
+      ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'new')`,
+      args:[id,orderRef,now,now,name,mobile,address,pincode,city,state,qty,style,sides,lamination?1:0,rounded?1:0,artwork,clean(body.frontArtworkName,180)||null,clean(body.backArtworkName,180)||null,frontKey||null,backKey||null,clean(body.notes,1500)||null,cardPrice,finishPrice,deliveryPrice,total]
     });
     return reply(res,201,{ok:true,orderRef,createdAt:now,amountBeforeGst:total});
   } catch (error) {
