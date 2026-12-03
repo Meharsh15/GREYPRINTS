@@ -52,6 +52,11 @@ async function ensureSchema() {
       await db.execute("CREATE INDEX IF NOT EXISTS idx_orders_created_at ON orders(created_at)");
       await db.execute("CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status)");
       await db.execute("CREATE INDEX IF NOT EXISTS idx_orders_mobile ON orders(mobile)");
+      for (const column of ["front_artwork_key TEXT","back_artwork_key TEXT"]) {
+        try { await db.execute("ALTER TABLE orders ADD COLUMN " + column); } catch (error) {
+          if (!String(error.message || "").toLowerCase().includes("duplicate column")) throw error;
+        }
+      }
     })().catch((error) => {
       initialized = null;
       throw error;
