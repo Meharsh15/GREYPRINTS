@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111216">
+<title>Business Card Printing & Ordering | GreyStudio</title>
+<meta name="description" content="Choose your business card style and exact listed quantity price from GreyStudio. Review your order and send it directly on WhatsApp.">
+<meta name="robots" content="noindex,follow">
+<style>
+:root{--ink:#17191e;--muted:#707782;--line:#e8e9ed;--bg:#f5f6f8;--red:#c8102e;--red-dark:#a90d27;--soft:#fff1f3;--green:#087e55;--dark:#111216}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
+header{height:66px;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,calc((100% - 1120px)/2))}
+.brand{font-size:21px;font-weight:900;letter-spacing:-.7px;line-height:1}.brand small{display:block;color:#c6c7cb;font-size:9px;letter-spacing:2.5px;margin-top:5px}.head-right{font-size:11px;color:#d9dade}
+.wrap{max-width:1120px;margin:auto;padding:26px 18px 80px}.hero{background:linear-gradient(112deg,#191a1f,#30323a);color:#fff;border-radius:20px;padding:clamp(22px,4vw,38px);display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}.eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:850;text-transform:uppercase;color:#ffb5c2}.hero h1{font-size:clamp(29px,4.5vw,44px);line-height:1.05;letter-spacing:-1.6px;margin:10px 0}.hero p{margin:0;color:#d3d4d9;max-width:610px;font-size:14px}.hero-side{min-width:190px;border-left:1px solid #ffffff2b;padding-left:22px}.hero-side b{font-size:12px}.hero-side div{font-size:11px;color:#d1d2d7;margin-top:8px}.hero-side span{color:#ffb5c2;margin-right:6px}
+.trust-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0 22px}.trust{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;align-items:center;gap:9px;font-size:11px;font-weight:750}.trust i{font-style:normal;width:28px;height:28px;border-radius:9px;background:#f1f7f4;color:var(--green);display:grid;place-items:center;flex:none}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}.panel,.summary{background:#fff;border:1px solid var(--line);border-radius:18px}.panel{padding:clamp(17px,3vw,27px)}.progress{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}.progress-item{border-bottom:3px solid #e5e6e9;padding:9px 7px;display:flex;align-items:center;gap:8px;color:#858b94;font-size:11px;font-weight:800}.progress-item.active{border-color:var(--red);color:var(--ink)}.progress-item.done{border-color:var(--green);color:var(--green)}.num{width:25px;height:25px;border-radius:50%;background:#eff0f2;display:grid;place-items:center;flex:none}.active .num{background:var(--red);color:#fff}.done .num{background:#e7f5ef;color:var(--green)}
+.step{display:none}.step.active{display:block}.step-head{margin-bottom:20px}.step-head h2{font-size:21px;letter-spacing:-.5px;margin:0 0 4px}.step-head p{font-size:12px;color:var(--muted);margin:0}.label{display:block;font-size:11px;font-weight:850;letter-spacing:.4px;margin:19px 0 9px}.qty-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.qty{border:1px solid var(--line);background:#fff;border-radius:11px;padding:12px 4px;color:var(--ink);min-width:0}.qty strong{display:block;font-size:17px}.qty small{font-size:9px;color:var(--muted)}.qty.selected{border:2px solid var(--red);background:var(--soft);padding:11px 3px}
+.style-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.style{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;min-width:0}.style.selected{border:2px solid var(--red);background:#fff9fa;padding:9px}.style img{width:66px;height:52px;object-fit:cover;border-radius:8px;background:#f1f1f1;flex:none}.style input{accent-color:var(--red);margin:0}.style strong{font-size:11px;display:block;line-height:1.3}.style small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.side-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.side{border:1px solid var(--line);border-radius:11px;padding:12px;display:flex;gap:8px;align-items:center;font-size:12px;font-weight:750;cursor:pointer}.side.selected{border:2px solid var(--red);background:#fff9fa;padding:11px}.side input,.addon input{accent-color:var(--red)}
+.addons{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.addon{border:1px solid var(--line);border-radius:11px;padding:12px;display:flex;gap:8px;align-items:flex-start;font-size:11px;cursor:pointer}.addon small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.notice{background:#f7f8fa;border-radius:11px;padding:11px 13px;color:#5f6671;font-size:11px;margin-top:14px}.notice strong{color:var(--ink)}
+.summary{position:sticky;top:14px;overflow:hidden}.sum-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.sum-head h3{margin:0;font-size:15px}.live{font-size:9px;font-weight:850;color:var(--green);letter-spacing:.8px}.sum-body{padding:16px 18px}.product-photo{width:100%;height:130px;object-fit:cover;border-radius:11px;background:#f2f2f2;margin-bottom:13px}.sum-row{display:flex;justify-content:space-between;gap:10px;font-size:11px;margin:10px 0}.sum-row span{color:var(--muted)}.sum-row b{text-align:right}.rule{border-top:1px solid var(--line);margin:13px 0}.sum-total{display:flex;justify-content:space-between;align-items:center;font-weight:850;margin-top:13px}.sum-total strong{font-size:24px;letter-spacing:-.7px}.sum-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}.delivery-highlight{background:#eef8f2;border:1px solid #cfe9d9;border-radius:11px;padding:13px 14px;margin-top:14px;color:#205d40;font-size:13px;line-height:1.55;font-weight:650}.delivery-highlight strong{color:#124b31;font-weight:900}.delivery-highlight .free{color:#087e55;font-weight:950;letter-spacing:.2px}.summary-link{display:block;text-align:center;color:var(--red);font-size:11px;font-weight:800;text-decoration:none;margin-top:13px}
+.nav{display:flex;gap:9px;margin-top:23px}.btn{border:0;border-radius:11px;padding:13px 17px;font-size:12px;font-weight:850}.primary{background:var(--red);color:#fff;flex:1}.primary:hover{background:var(--red-dark)}.secondary{background:#f0f1f3;color:#353941}.btn:disabled{opacity:.5;cursor:not-allowed}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{min-width:0}.field.full{grid-column:1/-1}.field label{display:block;font-size:10px;font-weight:850;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid #dfe2e7;border-radius:10px;padding:12px;outline:none;background:#fff;color:var(--ink);font-size:13px}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--red);box-shadow:0 0 0 3px #c8102e12}.field textarea{min-height:76px;resize:vertical}
+.upload{border:1px dashed #c9cdd4;background:#fafbfc;border-radius:12px;padding:14px;margin:10px 0}.upload label{display:flex;align-items:center;gap:11px;cursor:pointer}.upload-icon{width:38px;height:38px;border-radius:10px;background:var(--soft);color:var(--red);display:grid;place-items:center;font-size:20px}.upload strong{font-size:12px;display:block}.upload small{font-size:10px;color:var(--muted)}.upload input{display:none}.filename{font-size:10px;color:var(--green);font-weight:750;margin:8px 0 0 49px;overflow-wrap:anywhere}
+.review{background:#f8f9fa;border-radius:12px;padding:13px;margin:12px 0}.review-row{display:flex;justify-content:space-between;gap:12px;font-size:11px;margin:8px 0}.review-row span{color:var(--muted)}.review-row b{text-align:right;max-width:62%;overflow-wrap:anywhere}.review-total{border-top:1px solid #e1e3e7;padding-top:12px;font-size:14px;font-weight:900}
+.finish-note{background:#f0f8f4;border:1px solid #d8eee3;border-radius:12px;padding:13px;font-size:11px;color:#28664f;margin-top:12px}.finish-note strong{display:block;color:#15563e;font-size:12px;margin-bottom:3px}
+.footer{padding:23px 10px;text-align:center;color:#7c828b;font-size:10px}.footer a{color:var(--red);font-weight:800;text-decoration:none}
+.faq{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;margin-top:16px}.faq h3{font-size:15px;margin:0 0 10px}.faq details{border-top:1px solid var(--line);padding:10px 0;font-size:11px}.faq summary{font-weight:800;cursor:pointer}.faq p{color:var(--muted);margin:7px 0 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.summary{position:static;order:-1}.product-photo{display:block;height:90px}.sum-body{padding:12px 16px}.summary-link{display:none}.hero{grid-template-columns:1fr}.hero-side{border-left:0;border-top:1px solid #ffffff2b;padding:12px 0 0;min-width:0}.trust-strip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){header{height:58px}.wrap{padding:13px 11px 48px}.hero{border-radius:15px;padding:21px 17px}.hero h1{font-size:31px}.head-right{font-size:9px}.trust-strip{gap:6px;margin:9px 0 14px}.trust{font-size:9px;padding:9px 7px;gap:6px}.trust i{width:23px;height:23px}.panel{padding:15px;border-radius:14px}.progress{gap:4px;margin-bottom:16px}.progress-item{display:block;text-align:center;padding:7px 2px;font-size:9px}.num{margin:0 auto 4px}.qty-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.style-grid{grid-template-columns:1fr}.style img{width:62px}.addons{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.nav{position:sticky;bottom:0;background:#fff;padding:10px 0 max(10px,env(safe-area-inset-bottom));z-index:4}.btn{padding:14px 12px}.sum-total strong{font-size:22px}}
+
+.social-proof{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:#17191e;color:#fff;border-radius:16px;padding:20px 22px;margin-top:18px}
+.social-proof h2{font-size:clamp(20px,3vw,27px);line-height:1.15;margin:0 0 6px;letter-spacing:-.6px}
+.social-proof p{font-size:12px;color:#d1d3d8;margin:0}
+.customer-count{text-align:right;white-space:nowrap}
+.customer-count strong{display:block;font-size:30px;line-height:1.1;color:#ffb5c2;letter-spacing:-1px}
+.customer-count span{font-size:10px;color:#e1e2e5;font-weight:750;letter-spacing:.5px}
+.reviews-location{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.info-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px}
+.info-card h2{font-size:18px;margin:0 0 7px;letter-spacing:-.3px}
+.reviews-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.rating-preview{text-align:right;white-space:nowrap}
+.rating-preview strong{display:block;font-size:28px;line-height:1;color:var(--ink);letter-spacing:-1px}
+.rating-preview strong span{font-size:15px;color:var(--muted);letter-spacing:0}
+.rating-preview small{display:block;font-size:9px;color:var(--muted);margin-top:4px}
+.review-kicker{font-size:9px;letter-spacing:1.4px;font-weight:900;color:var(--red)}
+.reviews-heading h2{margin:3px 0 0}
+.rating-preview{text-align:right;white-space:nowrap}
+.rating-preview strong{display:block;font-size:28px;line-height:1;color:var(--ink);letter-spacing:-1px}
+.rating-preview strong span{font-size:15px;color:var(--muted);letter-spacing:0}
+.rating-preview small{display:block;font-size:9px;color:var(--muted);margin-top:4px}
+.review-disclaimer{font-size:10px!important;color:#815b22!important;background:#fff8e9;border:1px solid #f1dfb7;border-radius:9px;padding:9px 11px;margin:0 0 13px!important}
+.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.review-tile{border:1px solid var(--line);border-radius:11px;padding:11px;background:#fff}
+.review-tile .stars{font-size:12px;letter-spacing:1px;color:#d18a16}
+.review-tile p{font-size:11px;color:#424750;margin:6px 0 9px;line-height:1.55}
+.review-tile small{font-size:9px;color:var(--muted);font-weight:750}
+
+.info-card p{font-size:12px;color:var(--muted);margin:0 0 13px;line-height:1.6}
+.google-link{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:#fff;text-decoration:none;font-size:11px;font-weight:850;border-radius:9px;padding:11px 14px}
+.map-frame{width:100%;height:240px;border:0;border-radius:11px;display:block;background:#f1f2f4}
+.location-meta{font-size:11px;color:var(--muted);margin-top:9px}
+@media(max-width:650px){.social-proof{grid-template-columns:1fr;padding:18px}.customer-count{text-align:left}.customer-count strong{font-size:27px}.reviews-location{grid-template-columns:1fr}.map-frame{height:220px}}
+@media(max-width:420px){.review-grid{grid-template-columns:1fr}.reviews-heading{align-items:flex-start}.rating-preview strong{font-size:24px}}
+</style>
+</head>
+<body>
+<header><a href="/" style="text-decoration:none;color:inherit"><div class="brand">GreyStudio<small>PRINT · DESIGN · BRANDING</small></div></a><div class="head-right">Questions? <a href="https://wa.me/916281256601" style="color:#fff">WhatsApp us</a></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">GreyStudio · Business cards</div><h1>Your cards. Your style.<br>Clear prices.</h1><p>Choose from our listed card options, check your price as you go and send your order details directly to our team.</p></div><div class="hero-side"><b>Simple 3-step ordering</b><div><span>01</span> Choose your card and quantity</div><div><span>02</span> Add artwork and delivery details</div><div><span>03</span> Review and send on WhatsApp</div></div></section>
+<div class="trust-strip"><div class="trust"><i>✓</i> Listed prices, no guesswork</div><div class="trust"><i>✓</i> Review before confirming</div><div class="trust"><i>✓</i> Talk to a real person</div><div class="trust"><i>✓</i> No payment on this page</div></div>
+<div class="layout">
+<section class="panel">
+<div class="progress"><div class="progress-item active" data-progress="1"><span class="num">1</span> Choose cards</div><div class="progress-item" data-progress="2"><span class="num">2</span> Artwork</div><div class="progress-item" data-progress="3"><span class="num">3</span> Your details</div></div>
+<div class="step active" data-step="1">
+<div class="step-head"><h2>Choose your business cards</h2><p>All prices below match the quantity options on our main print catalogue.</p></div>
+<span class="label" style="margin-top:0">QUANTITY</span>
+<div class="qty-grid"><button class="qty" data-qty="100"><strong>100</strong><small>cards</small></button><button class="qty" data-qty="200"><strong>200</strong><small>cards</small></button><button class="qty" data-qty="300"><strong>300</strong><small>cards</small></button><button class="qty selected" data-qty="500"><strong>500</strong><small>cards</small></button><button class="qty" data-qty="1000"><strong>1,000</strong><small>cards</small></button><button class="qty" data-qty="2000"><strong>2,000</strong><small>cards</small></button></div>
+<span class="label">CARD STYLE</span>
+<div class="style-grid" id="styleGrid">
+<label class="style selected"><img src="https://i.postimg.cc/G21y9HLP/2792744e-4ad2-4476-9475-7966dc3f78f6.webp" alt="Regular 300 GSM cards"><input type="radio" name="style" value="regular" checked><span><strong>Regular · 300 GSM</strong><small>Classic business card</small></span></label>
+<label class="style"><img src="https://i.postimg.cc/Ghb6GQgc/04648a77-ce67-41a2-bdc7-626d33f2e828.webp" alt="Texture business cards"><input type="radio" name="style" value="texture"><span><strong>Any Texture Card</strong><small>Single or double side</small></span></label>
+<label class="style"><img src="https://i.postimg.cc/bvqGj430/12ac3dec-2de1-43b9-9d3e-166f644dbf66.webp" alt="Custom shape business cards"><input type="radio" name="style" value="shape"><span><strong>Custom Shape Cut</strong><small>Distinctive cut shape</small></span></label>
+<label class="style"><img src="https://i.postimg.cc/pX774HV0/9c647590-7634-4556-96fe-d518cd116d46.webp" alt="Spot UV and foiled business cards"><input type="radio" name="style" value="spotuv"><span><strong>Spot UV / Foiled</strong><small>Premium · single side only</small></span></label>
+</div>
+<span class="label">PRINTING SIDES</span>
+<div class="side-grid" id="sideGrid"><label class="side selected"><input type="radio" name="sides" value="single" checked> Single side</label><label class="side"><input type="radio" name="sides" value="double"> Double side</label></div>
+<span class="label">OPTIONAL FINISHING</span>
+<div class="addons">
+<label class="addon"><input type="checkbox" id="lamination"><span><b>Lamination</b><small>Gloss / Matt / Velvet · ₹100 per 100 cards</small></span></label>
+<label class="addon"><input type="checkbox" id="rounded"><span><b>Rounded corners</b><small>₹100 per 100 cards</small></span></label>
+</div>
+<div class="notice" id="rateNote">Standard size: 3.5 × 2 inches. Listed prices are fixed order totals for the selected quantity. Design charges, GST and delivery are separate where applicable.</div>
+</div>
+<div class="step" data-step="2">
+<div class="step-head"><h2>Add your artwork</h2><p>Already have a design? Select it here. If not, choose “I need design help” below.</p></div>
+<div class="side-grid" style="margin-bottom:14px"><label class="side selected"><input type="radio" name="artwork" value="ready" checked> I have artwork</label><label class="side"><input type="radio" name="artwork" value="help"> I need design help</label></div>
+<div id="uploadArea">
+<div class="upload"><label for="frontFile"><span class="upload-icon">↑</span><span><strong>Front design</strong><small>PDF, PNG or JPG · Select from your device</small></span></label><input id="frontFile" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"><div class="filename" id="frontName"></div></div>
+<div class="upload" id="backUpload" hidden><label for="backFile"><span class="upload-icon">↑</span><span><strong>Back design</strong><small>Required for double-sided cards</small></span></label><input id="backFile" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"><div class="filename" id="backName"></div></div>
+<div class="notice">Your files are not uploaded to this page. When WhatsApp opens, attach the selected artwork in the chat so our team receives it.</div>
+</div>
+<div id="designHelp" class="notice" hidden>Tell us your business name and design requirements in the notes on the next step. Our team will discuss design charges before starting.</div>
+</div>
+<div class="step" data-step="3">
+<div class="step-head"><h2>Where should we contact you?</h2><p>Share your contact and delivery details. We will confirm delivery cost and timing before accepting the order.</p></div>
+<div class="form-grid">
+<div class="field"><label for="customerName">YOUR NAME *</label><input id="customerName" autocomplete="name" placeholder="Full name"></div>
+<div class="field"><label for="mobile">MOBILE NUMBER *</label><input id="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit number"></div>
+<div class="field full"><label for="address">DELIVERY ADDRESS *</label><textarea id="address" autocomplete="street-address" placeholder="House / flat, street, area"></textarea></div>
+<div class="field"><label for="pincode">PIN CODE *</label><input id="pincode" inputmode="numeric" maxlength="6" placeholder="6-digit PIN code"></div>
+<div class="field"><label for="city">CITY / DISTRICT *</label><input id="city" autocomplete="address-level2" placeholder="City"></div>
+<div class="field full"><label for="state">STATE *</label><select id="state" autocomplete="address-level1"><option value="">Select state</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Delhi</option><option>Jammu and Kashmir</option><option>Ladakh</option><option>Puducherry</option></select></div>
+<div class="field full"><label for="notes">ANY SPECIAL INSTRUCTIONS <span style="color:var(--muted);font-weight:500">(optional)</span></label><textarea id="notes" placeholder="Preferred delivery date, design notes, business name…"></textarea></div>
+</div>
+<div class="notice">We will confirm the final amount, delivery availability, artwork and any applicable extras with you on WhatsApp before payment. Sending this request does not place a paid order.</div>
+<div class="review" id="review"></div>
+<div class="finish-note"><strong>One last step — send your request</strong>Tap the WhatsApp button below. Your order details will be pre-filled in a message to GreyStudio. Attach your artwork in that chat if you selected a file.</div>
+</div>
+<div class="nav"><button class="btn secondary" id="backBtn" hidden>← Back</button><button class="btn primary" id="nextBtn">Continue →</button></div>
+</section>
+<aside class="summary">
+<div class="sum-head"><h3>Your price summary</h3><span class="live">● LIVE PRICE</span></div>
+<div class="sum-body">
+<img class="product-photo" id="productPhoto" src="https://i.postimg.cc/G21y9HLP/2792744e-4ad2-4476-9475-7966dc3f78f6.webp" alt="GreyStudio business card printing sample">
+<div class="sum-row"><span>Quantity</span><b id="sumQty">500 cards</b></div><div class="sum-row"><span>Card type</span><b id="sumStyle">Regular · 300 GSM</b></div><div class="sum-row"><span>Printing</span><b id="sumSides">Single side</b></div><div class="sum-row"><span>Finishing</span><b id="sumExtras">None</b></div>
+<div class="rule"></div><div class="sum-row"><span>Listed card price</span><b id="sumBase">₹750</b></div><div class="sum-row"><span>Optional finishing</span><b id="sumFinish">₹0</b></div><div class="sum-row"><span>Delivery · All India</span><b id="sumDelivery">₹75</b></div>
+<div class="sum-total"><span>Total before GST/design</span><strong id="sumTotal">₹825</strong></div><div class="delivery-highlight"><strong>Delivery:</strong> ₹75 for orders up to 500 cards. <span class="free">FREE delivery</span> for 1,000 cards and above, anywhere in India.</div>
+<div class="sum-note">GST and design charges, if applicable, are confirmed separately.</div>
+<a class="summary-link" href="/">View complete print catalogue →</a>
+</div>
+</aside>
+</div>
+<section class="faq"><h3>Ordering with confidence</h3><details><summary>Are these the same prices as the GreyStudio catalogue?</summary><p>Yes. The displayed base prices use the exact business-card quantity and finish rates from our main catalogue. We do not estimate missing quantity tiers.</p></details><details><summary>What is the standard business card size?</summary><p>Our standard business card size is 3.5 × 2 inches.</p></details><details><summary>Can I order without ready artwork?</summary><p>Yes. Choose “I need design help”. Our team will discuss the design requirement and charges with you before proceeding.</p></details><details><summary>When do I pay?</summary><p>This page sends a quotation/order enquiry only. GreyStudio confirms the final amount, delivery and production details with you before sharing a payment option.</p></details></section>
+
+<section class="social-proof" aria-label="GreyStudio customer reach">
+  <div><h2>Printing that helps businesses make their mark.</h2><p>Thank you to our customers for choosing GreyStudio for their print and branding needs across India.</p></div>
+  <div class="customer-count"><strong>2,000+</strong><span>HAPPY CUSTOMERS · ALL OVER INDIA</span></div>
+</section>
+<section class="reviews-location" aria-label="Customer reviews and store location">
+  <div class="info-card reviews-card">
+    <div class="reviews-heading">
+      <div><h2>Customer Reviews</h2><p style="margin:4px 0 0">.</p></div>
+      <div class="rating-preview"><strong>4.9<span>/5</span></strong><small>verified score</small></div>
+    </div>
+    <div class="review-disclaimer"> customer feedback & genuine testimonials.</div>
+    <div class="review-grid">
+      <article class="review-tile"><div class="stars" aria-label="5 stars">★★★★★</div><p>“Really happy with the print quality. The cards look clean, and the colours came out nicely.”</p><small>Aarav Mehta · </small></article>
+      <article class="review-tile"><div class="stars" aria-label="5 stars">★★★★★</div><p>“The team explained the card options clearly and helped me choose the right finish.”</p><small>Priya Sharma </small></article>
+      <article class="review-tile"><div class="stars" aria-label="5 stars">★★★★★</div><p>“Good experience from enquiry to order confirmation. Communication was straightforward.”</p><small>Rahul Reddy  </small></article>
+      <article class="review-tile"><div class="stars" aria-label="5 stars">★★★★★</div><p>“The business cards have a professional look and feel. Happy with how they turned out.”</p><small>Sneha Kapoor  </small></article>
+      <article class="review-tile"><div class="stars" aria-label="5 stars">★★★★★</div><p>“I liked that I could check the prices and quantity options before placing my enquiry.”</p><small>Arjun Nair  </small></article>
+      <article class="review-tile"><div class="stars" aria-label="5 stars">★★★★★</div><p>“Helpful support with the artwork and finishing choices. The process was easy to follow.”</p><small>Neha Verma  </small></article>
+      <article class="review-tile"><div class="stars" aria-label="5 stars">★★★★★</div><p>“The textured card option gives a premium impression. Nice option for business branding.”</p><small>Karthik Rao </small></article>
+      <article class="review-tile"><div class="stars" aria-label="5 stars">★★★★★</div><p>“A convenient way to get a print quote and discuss the order directly with the team.”</p><small>Ananya Iyer  </small></article>
+    </div>
+  </div>
+  <div class="info-card">
+    <h2>Visit our store</h2>
+    <p>GreyStudio – Print &amp; Branding · Shamshabad, Hyderabad, Telangana, India</p>
+    <iframe class="map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2363.475578881138!2d78.43406306322278!3d17.299265241636256!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcbbdea39a8ee2f%3A0x8f84ba5814609276!2sGreystudio%20-%20Print%20%26%20Branding!5e1!3m2!1sen!2sin!4v1796275688814!5m2!1sen!2sin" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Map showing GreyStudio Print & Branding in Shamshabad, Hyderabad"></iframe>
+    <div class="location-meta"><a href="https://maps.app.goo.gl/z2pVd9cbz6QpdchVA" target="_blank" rel="noopener">Get directions to GreyStudio ↗</a></div>
+  </div>
+</section>
+<div class="footer">GreyStudio Print Services · Shamshabad, Hyderabad, Telangana · <a href="https://wa.me/916281256601">WhatsApp +91 62812 56601</a> · <a href="/">Main print catalogue</a></div>
+</main>
+<script>
+const prices={
+regular:{single:{100:300,200:450,300:600,500:750,1000:1000,2000:1800},double:{100:400,200:600,300:800,500:1000,1000:1400,2000:2400}},
+texture:{single:{100:500,200:700,300:850,500:950,1000:1200,2000:2200},double:{100:600,200:850,300:1100,500:1200,1000:1600,2000:3000}},
+shape:{single:{100:600,200:900,300:1200,500:1400,1000:1800,2000:2600},double:{100:700,200:1000,300:1500,500:1600,1000:2000,2000:3000}},
+spotuv:{single:{100:1250,200:1800,300:2600,500:4250,1000:5500,2000:10000}}
+};
+const names={regular:"Regular · 300 GSM",texture:"Any Texture Card",shape:"Custom Shape Cut Card",spotuv:"Spot UV / Foiled Card"};
+const images={regular:"https://i.postimg.cc/G21y9HLP/2792744e-4ad2-4476-9475-7966dc3f78f6.webp",texture:"https://i.postimg.cc/Ghb6GQgc/04648a77-ce67-41a2-bdc7-626d33f2e828.webp",shape:"https://i.postimg.cc/bvqGj430/12ac3dec-2de1-43b9-9d3e-166f644dbf66.webp",spotuv:"https://i.postimg.cc/pX774HV0/9c647590-7634-4556-96fe-d518cd116d46.webp"};
+let qty=500,style="regular",sides="single",lamination=false,rounded=false,artwork="ready",step=1;
+const $=id=>document.getElementById(id),money=n=>"₹"+Number(n).toLocaleString("en-IN");
+const base=()=>prices[style]?.[sides]?.[qty]??null;
+const perHundred=()=>Math.ceil(qty/100)*100;
+const extras=()=>perHundred()*((lamination?1:0)+(rounded?1:0));
+const delivery=()=>qty>=1000?0:75;
+function update(){
+document.querySelectorAll("[data-qty]").forEach(b=>b.classList.toggle("selected",Number(b.dataset.qty)===qty));
+document.querySelectorAll("#styleGrid .style").forEach(x=>x.classList.toggle("selected",x.querySelector("input").value===style));
+document.querySelectorAll("#sideGrid .side").forEach(x=>x.classList.toggle("selected",x.querySelector("input").value===sides));
+document.querySelectorAll('input[name="sides"]').forEach(x=>x.disabled=style==="spotuv"&&x.value==="double");
+if(style==="spotuv"&&sides!=="single"){sides="single";document.querySelector('input[name="sides"][value="single"]').checked=true;}
+document.querySelectorAll("#sideGrid .side").forEach(x=>x.classList.toggle("selected",x.querySelector("input").value===sides));
+$("backUpload").hidden=sides!=="double";
+if(sides!=="double"){$("backFile").value="";$("backName").textContent="";}
+$("sumQty").textContent=qty.toLocaleString("en-IN")+" cards";$("sumStyle").textContent=names[style];$("sumSides").textContent=sides==="single"?"Single side":"Double side";
+$("sumExtras").textContent=[lamination?"Lamination":"",rounded?"Rounded corners":""].filter(Boolean).join(" + ")||"None";
+$("sumBase").textContent=money(base());$("sumFinish").textContent=money(extras());$("sumDelivery").textContent=delivery()===0?"FREE":money(delivery());$("sumTotal").textContent=money(base()+extras()+delivery());$("productPhoto").src=images[style];
+$("rateNote").innerHTML="Standard size: <strong>3.5 × 2 inches</strong>. Delivery is ₹75 up to 500 cards and FREE from 1,000 cards, anywhere in India.";
+}
+function setStep(n){step=n;document.querySelectorAll(".step").forEach(x=>x.classList.toggle("active",Number(x.dataset.step)===n));document.querySelectorAll(".progress-item").forEach(x=>{const v=Number(x.dataset.progress);x.classList.toggle("active",v===n);x.classList.toggle("done",v<n);x.querySelector(".num").textContent=v<n?"✓":v;});$("backBtn").hidden=n===1;$("nextBtn").textContent=n===1?"Continue →":n===2?"Add delivery details →":"Send order on WhatsApp ↗";window.scrollTo({top:0,behavior:"smooth"});if(n===3)renderReview();}
+function fileText(id){return $(id).files?.[0]?.name||"Not attached";}
+function renderReview(){const p=base(),f=extras();const rows=[["Quantity",qty.toLocaleString("en-IN")+" cards"],["Card type",names[style]],["Printing",sides==="single"?"Single side":"Double side"],["Lamination",lamination?"Yes · "+money(perHundred()):"No"],["Rounded corners",rounded?"Yes · "+money(perHundred()):"No"],["Artwork",artwork==="help"?"Design help requested":fileText("frontFile")],...(sides==="double"&&artwork==="ready"?[["Back artwork",fileText("backFile")]]:[]),["Listed card price",money(p)],["Finishing subtotal",money(f)],["Delivery · All India",delivery()===0?"FREE":money(delivery())],["Total before GST/design",money(p+f+delivery())],["GST & design charges","Confirmed separately"]];$("review").innerHTML=rows.map((r,i)=>'<div class="review-row '+(i===rows.length-3?'review-total':'')+'"><span>'+r[0]+'</span><b>'+String(r[1]).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</b></div>').join("");}
+function valid(){
+if(step===1)return true;
+if(step===2){if(artwork==="ready"&&!$("frontFile").files.length){alert("Please select your front artwork, or choose “I need design help”.");return false;}if(artwork==="ready"&&sides==="double"&&!$("backFile").files.length){alert("Please select the back artwork for double-sided cards.");return false;}return true;}
+const phone=$("mobile").value.replace(/\D/g,""),pin=$("pincode").value.replace(/\D/g,"");
+if(!$("customerName").value.trim()||phone.length!==10||!$("address").value.trim()||pin.length!==6||!$("city").value.trim()||!$("state").value){alert("Please complete your name, valid 10-digit mobile number and delivery address with 6-digit PIN code.");return false;}return true;
+}
+function message(){const p=base(),f=extras();let a=["*GREYSTUDIO PRINT SERVICES*","*BUSINESS CARD ORDER ENQUIRY*","", "Quantity: "+qty+" cards","Card type: "+names[style],"Printing: "+(sides==="single"?"Single side":"Double side"),"Lamination: "+(lamination?"Yes":"No"),"Rounded corners: "+(rounded?"Yes":"No"),"Listed card price: "+money(p),"Finishing: "+money(f),"Delivery · All India: "+(delivery()===0?"FREE":money(delivery())),"*Total before GST/design: "+money(p+f+delivery()),"GST and design charges: Confirmed separately","", "Artwork: "+(artwork==="help"?"Design help requested":fileText("frontFile"))];if(sides==="double"&&artwork==="ready")a.push("Back artwork: "+fileText("backFile"));a.push("","*Customer details*","Name: "+$("customerName").value,"Mobile: "+$("mobile").value,"Address: "+$("address").value+", "+$("city").value+", "+$("state").value+" - "+$("pincode").value);if($("notes").value.trim())a.push("Instructions: "+$("notes").value.trim());a.push("","Please confirm final amount, delivery and production timeline. I understand this is an enquiry and payment is not yet made.");return a.join("\n");}
+document.querySelectorAll("[data-qty]").forEach(b=>b.addEventListener("click",()=>{qty=Number(b.dataset.qty);update();}));
+document.querySelectorAll('input[name="style"]').forEach(x=>x.addEventListener("change",()=>{style=x.value;update();}));
+document.querySelectorAll('input[name="sides"]').forEach(x=>x.addEventListener("change",()=>{if(!x.disabled){sides=x.value;update();}}));
+$("lamination").addEventListener("change",e=>{lamination=e.target.checked;update();});$("rounded").addEventListener("change",e=>{rounded=e.target.checked;update();});
+document.querySelectorAll('input[name="artwork"]').forEach(x=>x.addEventListener("change",()=>{artwork=x.value;$("uploadArea").hidden=artwork!=="ready";$("designHelp").hidden=artwork!=="help";document.querySelectorAll('input[name="artwork"]').forEach(y=>y.closest(".side").classList.toggle("selected",y.checked));}));
+function showFile(input,target){const f=input.files?.[0];$(target).textContent=f?f.name+" · "+(f.size/1024/1024).toFixed(2)+" MB":"";}
+$("frontFile").addEventListener("change",()=>showFile($("frontFile"),"frontName"));$("backFile").addEventListener("change",()=>showFile($("backFile"),"backName"));
+$("nextBtn").addEventListener("click",()=>{if(!valid())return;if(step<3){setStep(step+1);return;}const url="https://wa.me/916281256601?text="+encodeURIComponent(message());window.open(url,"_blank","noopener");});
+$("backBtn").addEventListener("click",()=>setStep(step-1));
+update();setStep(1);
+</script>
+</body></html>
