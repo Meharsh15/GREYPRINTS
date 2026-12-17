@@ -153,9 +153,24 @@ body.product-page .products .product h3 a:focus-visible{outline:2px solid var(--
 .product-title-link:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 @media(max-width:600px){body.product-page .product-landing{margin:13px 0;padding:19px;border-radius:14px}body.product-page .products .product:first-child{grid-column:1/-1}body.product-page .products .product:first-child h3{font-size:18px}}
 
+
+/* GreyStudio print-store intro — scoped to this site only */
+#gs-print-intro{position:fixed;inset:0;z-index:99999;background:#050505;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+#gs-print-intro.gs-intro-out{opacity:0;visibility:hidden;pointer-events:none}
+#gs-print-intro .gs-intro-inner{padding:24px;max-width:90vw}
+#gs-print-intro .gs-intro-name{font-size:clamp(30px,7vw,64px);font-weight:800;letter-spacing:.22em;margin:0 0 18px;opacity:0;transform:translateY(12px);animation:gsIntroRise .65s .12s ease forwards}
+#gs-print-intro .gs-intro-rule{height:1px;width:0;max-width:280px;background:#fff;margin:0 auto 17px;animation:gsIntroRule .55s .62s ease forwards}
+#gs-print-intro .gs-intro-line{font-size:clamp(12px,2.3vw,17px);font-weight:500;letter-spacing:.16em;text-transform:uppercase;opacity:0;animation:gsIntroFade .55s .78s ease forwards}
+#gs-print-intro .gs-intro-tag{font-size:10px;letter-spacing:.24em;color:#aaa;margin-top:16px;opacity:0;animation:gsIntroFade .5s 1.05s ease forwards}
+@keyframes gsIntroRise{to{opacity:1;transform:translateY(0)}}
+@keyframes gsIntroRule{to{width:100%}}
+@keyframes gsIntroFade{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#gs-print-intro{display:none!important}#gs-print-intro *{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
+<div id="gs-print-intro" aria-hidden="true"><div class="gs-intro-inner"><div class="gs-intro-name">GREYSTUDIO</div><div class="gs-intro-rule"></div><div class="gs-intro-line">Design. Print. Branding.</div><div class="gs-intro-tag">ONE PLACE FOR EVERY BRAND</div></div></div>
 <header class="top"><div class="toprow"><div class="brand">GreyStudio<small>PRINT · DESIGN · BRANDING</small></div><nav class="toplinks"><a href="#catalog">Explore products</a><a class="business-card-nav" href="/business-card-order/">Business Cards</a><a class="cartpill" href="#quote">My quote <span id="cartCount">0</span></a></nav></div></header>
 <main class="wrap">
 <section class="hero"><div><div class="eyebrow">GreyStudio · Hyderabad print store</div><h1>What would you<br>like to print today?</h1><p>Find the product, choose your quantity and see the listed price. Add what you need to one quote and send it to us on WhatsApp.</p><div class="hero-actions"><a class="hero-cta" href="#catalog">Explore products <span>↓</span></a><a class="hero-cta business-card-cta" href="/business-card-order/">Order business cards <span>→</span></a><span class="hero-note">No online payment · WhatsApp confirmation</span></div></div><div class="heroaside"><strong>Simple 3-step ordering</strong><div class="hero-step"><b>01</b><span>Choose a product</span></div><div class="hero-step"><b>02</b><span>Select quantity or size</span></div><div class="hero-step"><b>03</b><span>Send your quote request</span></div></div></section>
@@ -311,4 +326,16 @@ function showToast(t){$("toast").textContent=t;$("toast").style.display="block";
 $("search").oninput=()=>{searchTerm=$("search").value.toLowerCase().trim();if(searchTerm&&active!=="all"){active="all";renderCategories();}renderProducts();};$("mobileQuoteButton").onclick=()=>$("quote").scrollIntoView({behavior:"smooth",block:"start"});$("gst").onchange=updateTotals;$("whatsapp").onclick=()=>{if(!cart.length){showToast("Add a product first");return;}window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(buildMessage("request")),"_blank");};$("copyCustomer").onclick=()=>copyText(buildMessage("request"),"Customer request");$("copyQuote").onclick=()=>copyText(buildMessage("quote"),"Quotation");$("clear").onclick=()=>{cart=[];renderCart();};
 function renderPricebook(){let h="";data.forEach(d=>{h+='<section style="margin-top:18px"><h3>'+d.name+'</h3>';if(d.basis==="area"){h+='<p class="muted">'+d.products.map(p=>p.name+": "+money(p.unitPrice)+" / sq. ft.").join("<br>")+'</p>';}else{const qs=d.products.some(p=>p.total)?d.products.find(p=>p.total).customQty:d.qty;h+='<div class="tablewrap"><table><thead><tr><th>Product / specification</th>'+qs.map(q=>'<th>'+q+' pcs</th>').join("")+'</tr></thead><tbody>';d.products.forEach(p=>{h+='<tr><td>'+p.name+'</td>'+p.prices.map((v,i)=>'<td>'+money(v)+(d.pricingMode==="slab"&&!p.total?" / pc":"")+'</td>').join("")+'</tr>';});h+='</tbody></table></div>';}if(d.notes&&d.notes.length)h+='<ul class="notes">'+d.notes.map(n=>'<li>'+n+'</li>').join("")+'</ul>';h+='</section>';});$("pricebookContent").innerHTML=h;}
 renderCategories();renderProducts();renderCart();renderPricebook();
+
+/* Show the brand intro once per browser tab session on the print store. */
+(function(){
+  var intro=document.getElementById("gs-print-intro");
+  if(!intro)return;
+  try{
+    if(sessionStorage.getItem("gsPrintIntroSeen")==="1" || window.matchMedia("(prefers-reduced-motion: reduce)").matches){intro.remove();return;}
+    sessionStorage.setItem("gsPrintIntroSeen","1");
+  }catch(e){}
+  window.setTimeout(function(){intro.classList.add("gs-intro-out");window.setTimeout(function(){intro.remove();},600);},2050);
+})();
+
 </script></body></html>
